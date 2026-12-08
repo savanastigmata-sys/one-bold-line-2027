@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Entry for make.fun bounty 'One Bold Line: Crypto and AI Predictions for 2027'.
 
-Writes exactly one line of text to /output/entry.txt, with no trailing
-newline. The organizer gate allows 1-200 UTF-8 characters; our own winning
-gate (REXT, 7 Dec 2026) caps the line at 80 characters with the punch in the
-first half. Standard library only, no network, deterministic output.
+Writes exactly one line of text to $MAKEFUN_OUTPUT_DIR/entry.txt
+(falling back to /output/entry.txt when the variable is unset), with no
+trailing newline. The organizer gate allows 1-200 UTF-8 characters; our own
+winning gate (REXT, 7 Dec 2026) caps the line at 80 characters with the punch
+in the first half. Standard library only, no network, deterministic output.
 """
 
 import os
@@ -16,7 +17,11 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 LINE = "By December 2027, an AI agent moves $1B of crypto with no human signing once."
 
-OUTPUT_PATH = "/output/entry.txt"
+# Grader sets MAKEFUN_OUTPUT_DIR to its own output directory; honor it,
+# falling back to /output when the variable is unset (local runs).
+OUTPUT_PATH = os.path.join(
+    os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"), "entry.txt"
+)
 
 # Organizer gate: 1-200 characters. Own gate: at most 80 characters.
 MIN_CHARS = 1
