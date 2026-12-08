@@ -18,10 +18,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 LINE = "By December 2027, an AI agent moves $1B of crypto with no human signing once."
 
 # Grader sets MAKEFUN_OUTPUT_DIR to its own output directory; honor it,
-# falling back to /output when the variable is unset (local runs).
-OUTPUT_PATH = os.path.join(
-    os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"), "entry.txt"
-)
+# falling back to /output when the variable is unset or empty (local runs).
+OUTPUT_DIR = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+OUTPUT_PATH = os.path.join(OUTPUT_DIR, "entry.txt")
 
 # Organizer gate: 1-200 characters. Own gate: at most 80 characters.
 MIN_CHARS = 1
